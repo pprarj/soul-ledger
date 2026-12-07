@@ -1,0 +1,67 @@
+# SoulLedger.toml
+# Default configuration for Soul Ledger - Batch Enchanting and Queue.
+#
+# Every value here matches the built-in default (plugin-skse/include/soulledger/core/Config.h).
+# A missing file, a missing key, or a malformed value never crashes the plugin:
+# the affected field silently falls back to its default and a warning is
+# written to SoulLedger.log (Documents/My Games/Skyrim Special Edition/SKSE/).
+
+[hotkeys]
+# DirectInput scan codes. Defaults: L = open panel, Enter = confirm, Esc = cancel.
+# open_panel_modifiers is a bitmask: 1=Shift, 2=Ctrl, 4=Alt, 0=no modifier
+# required. Any key and any combination of modifiers is accepted - rebind
+# from the F1 Mod Control Panel -> Soul Ledger -> Settings entry (or the
+# panel's own "Settings" button) instead of editing these by hand.
+open_panel = 38
+open_panel_modifiers = 0
+confirm = 28
+cancel = 1
+
+[allocation]
+# One of: smallest_sufficient, largest_first, exact_size, custom.
+policy = "smallest_sufficient"
+# Soul sizes the chosen policy will never touch. One of: petty, lesser,
+# common, greater, grand, black. black excluded by default - a Black
+# Soul Gem holds the same soul level as an ordinary Grand Soul Gem, so
+# leaving it enabled would let a batch silently consume one instead of
+# a common Grand Soul Gem. Uncheck it in the panel (or remove it here)
+# to allow batches to use Black Soul Gems.
+excluded_sizes = ["black"]
+# Only used when policy = "exact_size".
+exact_size = "common"
+# Only used when policy = "custom" - ordered list of preferred soul sizes.
+custom_order = []
+# Azura's Star / The Black Star are never used by a batch at all (not just
+# reserved) - the player enchants with either of them directly through the
+# vanilla menu. This setting has no effect anymore, kept for backward
+# compatibility with older SoulLedger.toml files.
+reserve_reusable = true
+
+[naming]
+# Tokens: {item} {enchantment} {soul} {n}. Empty falls back to vanilla auto-naming.
+template = "{item} of {enchantment}"
+
+[queue]
+delay_seconds = 0.35
+pause_on_save = true
+pause_on_menu_exit = true
+
+[ui]
+# One of: weapons, chest, hands, feet, head, shield.
+initial_category = "weapons"
+group_by_type = true
+show_preview = true
+
+[features]
+# Docs/DECISIONS.md D009/SPEC.md section 5.3: stays off until the Fase 5/6
+# save-load test confirms the dynamic-enchantment-reuse hypothesis.
+reuse_dynamic_enchantment = false
+# Docs/DECISIONS.md D035 (reverses D021): this is the single most destructive
+# setting in the mod - it consumes real inventory items/soul gems. On by
+# default now that the D033 execution path is confirmed working in-game -
+# turn it off if you only want to preview pairings without applying them.
+enable_execution = true
+
+[logging]
+# One of: trace, debug, info.
+level = "info"

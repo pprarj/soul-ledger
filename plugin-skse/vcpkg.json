@@ -1,0 +1,12 @@
+{
+    "name": "soul-ledger",
+    "version-string": "1.3",
+    "description": "Soul Ledger - batch enchanting SKSE plugin",
+    "builtin-baseline": "ee12231b20c95013c6638d845d04c91559a1d1ff",
+    "dependencies": [
+        "directxtk",
+        "rapidcsv",
+        "spdlog"
+    ],
+    "license": "GPL-3.0-only"
+}

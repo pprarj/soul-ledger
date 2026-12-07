@@ -1,0 +1,13 @@
+build/
+plugin-skse/build/
+out/
+vcpkg_installed/
+CMakeUserPresets.json
+.vs/
+*.user
+*.dll
+*.pdb
+*.lib
+*.exp
+*.ilk
+*.7z

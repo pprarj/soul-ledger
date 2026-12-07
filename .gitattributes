@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.cpp text eol=lf
+*.h text eol=lf
+*.in text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+plugin-skse/extern/SKSEMenuFramework/SKSEMenuFramework.h -text -whitespace
+plugin-skse/extern/SKSEMenuFramework/LICENSE -text
+licenses/** -text -whitespace
+LICENSE -text -whitespace
+THIRD-PARTY-NOTICES.txt -text -whitespace
+SKSE/Plugins/SoulLedger.toml -whitespace
